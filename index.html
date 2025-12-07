@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Таблица приёмов пищи</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .hint {
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    table.meal-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    .meal-table th,
+    .meal-table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      vertical-align: top;
+    }
+
+    .meal-table th {
+      background: #f0f4ff;
+      font-weight: 600;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .meal-table thead th {
+      text-align: center;
+      background: #e3ebff;
+      font-size: 14px;
+    }
+
+    .cell-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toggle-btn {
+      align-self: flex-end;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #cdd4ff;
+      background: #f5f7ff;
+      cursor: pointer;
+    }
+
+    .toggle-btn:hover {
+      background: #e3ebff;
+    }
+
+    .cell-content {
+      border-radius: 6px;
+      border: 1px solid #e0e0e0;
+      padding: 6px 8px;
+      min-height: 60px;
+      max-height: 180px;
+      overflow: auto;
+      font-size: 13px;
+      background: #fafafa;
+    }
+
+    /* контент можно редактировать как блокнот */
+    .cell-content[contenteditable="true"]:focus {
+      outline: 2px solid #90b4ff;
+      background: #ffffff;
+    }
+
+    /* состояние "скрыто" */
+    .collapsed .cell-content {
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      border-width: 0;
+      overflow: hidden;
+    }
+
+    .collapsed .toggle-btn {
+      opacity: 0.7;
+    }
+
+    /* строка итогов выделена */
+    .meal-table tr.total-row th {
+      background: #fff6e0;
+    }
+
+    .meal-table tr.total-row td .cell-content {
+      background: #fffaf0;
+    }
+
+    /* дополнительная строка заметок на неделю */
+    .notes-row th {
+      background: #f9f9ff;
+    }
+
+    @media (max-width: 768px) {
+      .meal-table {
+        font-size: 12px;
+      }
+      .cell-content {
+        min-height: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>План питания на 6 дней</h1>
+  <p class="hint">
+    ✏️ Нажмите в серой области, чтобы писать. Кнопка «Скрыть/Показать» сворачивает содержимое ячейки.
+  </p>
+
+  <table class="meal-table">
+    <thead>
+      <tr>
+        <th>Приём</th>
+        <th>1–2 день</th>
+        <th>3–4 день</th>
+        <th>5–6 день</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Завтрак -->
+      <tr>
+        <th>Завтрак</th>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true">
+              Пример: овсянка, яйцо, кофе без сахара…
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Обед -->
+      <tr>
+        <th>Обед</th>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Ужин -->
+      <tr>
+        <th>Ужин</th>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Перекус -->
+      <tr>
+        <th>Перекус</th>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Итог по калориям/БЖУ -->
+      <tr class="total-row">
+        <th>Итог</th>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true">
+              Итог калорий, Б/Ж/У за 1–2 день…
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+        <td>
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true"></div>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Моя идея: общие заметки на неделю -->
+      <tr class="notes-row">
+        <th>Заметки на неделю</th>
+        <td colspan="3">
+          <div class="cell-inner">
+            <button class="toggle-btn" type="button">Скрыть</button>
+            <div class="cell-content" contenteditable="true">
+              Здесь можно писать выводы, как заходят блюда, самочувствие, что поменять в следующем цикле…
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    // Переключатель "Скрыть/Показать" для каждой ячейки
+    document.querySelectorAll(".toggle-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const cellInner = btn.closest(".cell-inner");
+        if (!cellInner) return;
+
+        cellInner.classList.toggle("collapsed");
+
+        if (cellInner.classList.contains("collapsed")) {
+          btn.textContent = "Показать";
+        } else {
+          btn.textContent = "Скрыть";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
